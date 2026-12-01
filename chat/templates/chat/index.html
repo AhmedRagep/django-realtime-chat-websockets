@@ -1,0 +1,11 @@
+{% extends 'chat/base.html' %}
+{% block content %}
+<h2>أهلاً {{ request.user.username }} 👋</h2>
+<form method="post">{% csrf_token %}
+  <input name="room" placeholder="اسم الغرفة مثلاً: friends" required>
+  <button>دخول الغرفة</button>
+</form>
+<form method="post" action="{% url 'logout' %}" style="margin-top:12px">{% csrf_token %}
+  <button style="background:#444">خروج</button>
+</form>
+{% endblock %}

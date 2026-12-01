@@ -1,0 +1,6 @@
+{% extends 'chat/base.html' %}
+{% block content %}
+<h2>تسجيل الدخول</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>دخول</button></form>
+<p><a href="{% url 'signup' %}">إنشاء حساب جديد</a></p>
+{% endblock %}
